@@ -85,8 +85,9 @@ test('Lernraum: Lehrkraft eröffnet die Börse, Schüler bieten, Ergebnis auf al
   await expect(lk.locator('.eh-intro')).toContainText('2 im Lernraum');
   await lk.locator('[data-eh-lk="start"]').click();
   await expect(lk.locator('.eh-zaehler')).toContainText('von 2 Werken');
-  // Billig und teuer im Wechsel: erst das Kalkwerk, dann das Glaswerk
-  await expect(schueler[0].locator('.eh-karte')).toContainText('Kalkwerk Saaleplatte');
+  // Billig und teuer im Wechsel: Die ersten beiden bekommen Kalkwerk und Glaswerk (wer welches, hängt vom Beitritt ab)
+  for (const s of schueler) await expect(s.locator('.eh-karte')).toContainText(/Kalkwerk Saaleplatte|Glaswerk Jena-Göschwitz/);
+  if ((await schueler[0].locator('.eh-karte').textContent()).includes('Glaswerk')) schueler.reverse();
   await expect(schueler[1].locator('.eh-karte')).toContainText('Glaswerk Jena-Göschwitz');
   await schueler[0].locator('#eh-v').fill('8');
   await schueler[0].locator('#eh-p').fill('45');
