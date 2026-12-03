@@ -1,0 +1,19 @@
+/* Lernwerkstatt Umweltpolitik: Farben der beiden Kapitel (M3 Custom Colors, harmonisiert mit der Primärfarbe)
+   i = Instrumente (grün), h = Hemmnisse (orange) und die Startseite. */
+:root{--md-uw-i:#2e6c32;--md-on-uw-i:#ffffff;--md-uw-i-container:#b0f3ab;--md-on-uw-i-container:#002106;
+  --md-uw-h:#8f4c2b;--md-on-uw-h:#ffffff;--md-uw-h-container:#ffdbcb;--md-on-uw-h-container:#360f00}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--md-uw-i:#95d78f;--md-on-uw-i:#003909;--md-uw-i-container:#14521c;--md-on-uw-i-container:#b0f3ab;--md-uw-h:#ffb691;--md-on-uw-h:#552005;--md-uw-h-container:#723517;--md-on-uw-h-container:#ffdbcb}}
+:root[data-theme="dark"]{--md-uw-i:#95d78f;--md-on-uw-i:#003909;--md-uw-i-container:#14521c;--md-on-uw-i-container:#b0f3ab;--md-uw-h:#ffb691;--md-on-uw-h:#552005;--md-uw-h-container:#723517;--md-on-uw-h-container:#ffdbcb}
+
+/* Farbpunkte auf den Werkstatt-Karten */
+.uw-dot{width:12px;height:12px;border-radius:50%;flex:none}
+.uw-dot.i{background:var(--md-uw-i)}.uw-dot.h{background:var(--md-uw-h)}
+
+/* Startseite */
+.uw-start-grid{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media (min-width:900px){.uw-start-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.banner .credit a{color:inherit}
+.uw-zahl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--md-uw-h-container);color:var(--md-on-uw-h-container);border-radius:var(--r-xl);padding:16px 20px}
+.uw-zahl .display-s{font-weight:600}
+.uw-zahl .muted{color:inherit;opacity:.85}
+@media (max-width:599px){.uw-zahl{grid-template-columns:1fr;gap:4px}}
