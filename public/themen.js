@@ -95,5 +95,16 @@ export const THEMEN = [
     bild: 'sechseck/img/szene-3-jena.jpg',
     alt: 'Blick über das Saaletal auf Jena mit dem JenTower',
     foto: 'Lukas D. / Unsplash'
+  },
+  {
+    id: 'umweltpolitik',
+    titel: 'Umweltpolitik',
+    stufe: 11,
+    bereich: 'VWL',
+    text: 'Verbot, CO2-Preis oder Emissionshandel? Fingerprobe zu den Werkzeugen, die vier Hemmnisse mit Klimageld und ein Wissenscheck, den ihr als Klassen-Quiz mit Rangliste spielt.',
+    stichworte: ['CO2-Preis', 'Emissionshandel', 'Klimageld', 'Klassen-Quiz'],
+    bild: 'umweltpolitik/img/tankstelle.jpg',
+    alt: 'Eine Person in roter Jacke tankt ein Auto an der Zapfsäule',
+    foto: 'engin akyurt / Unsplash'
   }
 ];
