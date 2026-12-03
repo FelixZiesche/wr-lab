@@ -7,6 +7,7 @@ import { schreibfeld, lueckentext, wissenscheck, impuls, zuordnen, test } from '
 import { STAND, ZAHLEN, FOTO } from './daten.js';
 import { HINWEISE, WAND, IMPULS } from './wand.js';
 import { WISSENSCHECK } from './wissenscheck.js';
+import { boerseHTML, bindBoerse, BOERSE } from './boerse.js';
 
 const P='uw';
 
@@ -14,6 +15,7 @@ const P='uw';
 const MS={
   instrumente:['Umweltpolitik will externe Kosten wie Klimaschäden dem Verursacher anlasten. Ge- und Verbote wirken schnell und sicher, sind aber starr.',
     'Abgaben und Emissionshandel geben CO2 einen Preis: Bei der Abgabe ist der Preis fest, beim Emissionshandel die Menge. Weil Firmen Zertifikate handeln, wird CO2 dort gespart, wo es am billigsten ist.'],
+  emissionshandel:BOERSE.merksatz,
   hemmnisse:['Hemmnisse der Umweltpolitik sind Standortwettbewerb (Carbon Leakage), soziale Härten, fehlende Akzeptanz durch Zielkonflikte und Trittbrettfahrer.',
     'Ein Klimageld zahlt die Einnahmen aus dem CO2-Preis pro Kopf zurück: Wer wenig CO2 verursacht, bekommt mehr zurück, als er zahlt. Wer nicht ausweichen kann, braucht zusätzlich gezielte Hilfe.']
 };
@@ -44,7 +46,7 @@ const CH={1:['Kapitel 1 – Werkzeuge der Umweltpolitik','Ge- und Verbote, CO2-P
   3:['Kapitel 3 – Wissenscheck','Allein oder als Klassen-Quiz mit Rangliste']};
 const DEST=[
   {id:'start',icon:'home',label:'Start',title:'Lernwerkstatt Umweltpolitik',kurz:'Umweltpolitik',render:startHTML},
-  {id:'werkzeuge',icon:'construction',label:'Werkzeuge',title:'Werkzeuge der Umweltpolitik',kurz:'Werkzeuge',ch:[1],desc:'Fingerprobe mit fünf Fällen und der Hefteintrag zu den Instrumenten'},
+  {id:'werkzeuge',icon:'construction',label:'Werkzeuge',title:'Werkzeuge der Umweltpolitik',kurz:'Werkzeuge',ch:[1],desc:'Fingerprobe, Hefteintrag und das Planspiel CO2-Börse Thüringen'},
   {id:'hemmnis',icon:'balance',label:'Hemmnisse',title:'Hemmnisse und Klimageld',kurz:'Hemmnisse',ch:[2],desc:'Vier Fälle, vier Hemmnisse und der Hefteintrag'},
   {id:'wissen',icon:'school',label:'Wissen',title:'Wissenscheck und Begriffe',ch:[3],render:wissenHTML,desc:'Wissenscheck mit Klassen-Quiz und Fachbegriffe'}
 ];
@@ -100,7 +102,16 @@ ${impuls(IMPULS.instrumente)}
 ${erkHTML('instrumente')}`},
 init(root){bindErk(root)}});
 
-/* 2 Hemmnisse und Klimageld */
+/* 2 CO2-Börse Thüringen: Planspiel zum Emissionshandel (boerse.js), allein oder live mit der Klasse */
+tool({id:'emissionshandel',ch:1,farben:['i'],hinweise:BOERSE.hinweise,title:'CO2-Börse Thüringen',sub:'Planspiel: Du leitest ein Werk. Selbst CO2 einsparen oder Zertifikate kaufen? Drei Jahre, der Deckel sinkt',
+html(){return `<p class="task"><b>Auftrag:</b> Leite dein Werk drei Jahre lang durch den Emissionshandel. Entscheide jedes Jahr, wie viel CO2 du selbst einsparst und zu welchem Preis du Zertifikate kaufst oder verkaufst. Am Ende zählt, wer am günstigsten durchkommt.</p>
+${boerseHTML()}
+${schreibfeld(BOERSE.wand)}
+${impuls(BOERSE.impuls)}
+${erkHTML('emissionshandel')}`},
+init(root){bindBoerse(root);bindErk(root)}});
+
+/* 3 Hemmnisse und Klimageld */
 tool({id:'hemmnisse',ch:2,farben:['h'],hinweise:HINWEISE.hemmnisse,title:'Hemmnisse und Klimageld',sub:'Welches Hemmnis steckt dahinter? Vier Fälle und der Hefteintrag zu den Hemmnissen',
 html(){return `<p class="task"><b>Auftrag:</b> Entscheide bei jedem Fall, welches Hemmnis dahintersteckt. Du kannst nur einmal prüfen. Vervollständige dann den Hefteintrag.</p>
 ${test({id:'uw-hemmnis-test',titel:'Welches Hemmnis steckt dahinter?',fragen:[
@@ -123,7 +134,7 @@ ${impuls(IMPULS.hemmnisse)}
 ${erkHTML('hemmnisse')}`},
 init(root){bindErk(root)}});
 
-/* 3 Wissenscheck */
+/* 4 Wissenscheck */
 tool({id:'wissenscheck',ch:3,farben:['i','h'],hinweise:HINWEISE.wissenscheck,title:'Wissenscheck',sub:`${WISSENSCHECK.aufgaben.length} Aufgaben in drei Stufen mit Feedback zu jeder Antwort – auch als Klassen-Quiz im Lernraum`,
 html(){return `<p class="task"><b>Auftrag:</b> Prüfe dein Wissen in drei Stufen: Grundlagen, Anwenden, Beurteilen. Läuft ein Lernraum, kann eure Lehrkraft den Wissenscheck als Klassen-Quiz starten.</p>
 ${wissenscheck(WISSENSCHECK)}`},
@@ -137,7 +148,7 @@ function startHTML(){
     <div class="stack">
       <div class="uw-zahl"><p class="display-s num">${fmt(ZAHLEN.koehlerZahlt,0)} €</p><p>CO2-Preis zahlt Familie Köhler aus einem Dorf bei Apolda im Jahr: fürs Heizöl im alten Haus und fürs Pendeln nach Jena. Ist das gerecht?<span class="small muted" style="display:block">Szenario mit den Zahlen aus dem Unterricht, Stand ${STAND}</span></p></div>
       <p class="body-l">Verbot, Steuer oder Handel mit Zertifikaten: Der Staat hat mehrere Werkzeuge, um Klimaschäden dem Verursacher anzulasten. Wiederhole die Hefteinträge und teste dein Wissen, allein oder als Klassen-Quiz mit Rangliste.</p>
-      <div class="cta"><button class="fab" type="button" data-uw-tool="wissenscheck"><span class="ms" aria-hidden="true">quiz</span>Wissenscheck</button><button class="btn outlined" type="button" data-uw-tool="instrumente"><span class="ms" aria-hidden="true">construction</span>Werkzeuge wiederholen</button></div></div>
+      <div class="cta"><button class="fab" type="button" data-uw-tool="wissenscheck"><span class="ms" aria-hidden="true">quiz</span>Wissenscheck</button><button class="btn outlined" type="button" data-uw-tool="emissionshandel"><span class="ms" aria-hidden="true">factory</span>CO2-Börse spielen</button><button class="btn outlined" type="button" data-uw-tool="instrumente"><span class="ms" aria-hidden="true">construction</span>Werkzeuge wiederholen</button></div></div>
     <div class="panel stack"><h3 class="title-m">Was du danach kannst</h3><ul class="lernziele">
       <li><span class="ms" aria-hidden="true">check_circle</span><span>Externe Kosten erklären und die fünf Werkzeuge der Umweltpolitik unterscheiden</span></li>
       <li><span class="ms" aria-hidden="true">check_circle</span><span>Erklären, warum der Emissionshandel CO2 dort einspart, wo es am billigsten ist</span></li>
@@ -153,6 +164,7 @@ const QUELLEN=[
   'Tankrabatt vom 1. Oktober bis 31. Dezember 2026: Energiesteuer 14,04 Cent je Liter niedriger, mit Mehrwertsteuer bis zu 17 Cent',
   'Deutscher Bundestag: Antrag zum Klimageld abgelehnt (Sitzung vom 20. März 2026); Bundesrat: Antrag des Freistaats Thüringen, die CO2-Bepreisung auszusetzen (Juni 2026)',
   'Europäische Union: CO2-Grenzausgleichssystem (CBAM), seit 1. Januar 2026 in der endgültigen Phase',
+  'CO2-Börse Thüringen (Szenario): Alle Werke sind erfunden, Kosten je eingesparter Tonne vereinfacht (30 bis 120 €). Zum Vergleich: EU-Emissionshandel Anfang November 2026 rund 90 € je Tonne (ICE, Terminkontrakt Dezember); Strafe für fehlende Zertifikate in der EU 100 € je Tonne; Emissionen der Anlagen in Deutschland seit 2005 fast halbiert (Umweltbundesamt, 2025)',
   'Lehrplan Wirtschaft und Recht, Gymnasium Thüringen: Klasse 11/12, Aktuelle und zukünftige Herausforderungen (4.1.2), Nachhaltigkeit: externe Effekte, Umweltpolitik und Hemmnisse'];
 function sourcesHTML(){return `<section class="panel sources"><h3 class="title-m" style="color:var(--md-on-surface)">Quellen (Stand ${STAND})</h3><ul>${QUELLEN.map(q=>`<li>${q}</li>`).join('')}
   <li>Fotos: ${Object.values(FOTO).map(f=>`${esc(f.motiv)}: <a href="${f.link}" rel="noopener" target="_blank">${esc(f.credit.split(', ')[0])}</a> (<a href="${f.lizenz}" rel="noopener" target="_blank">${esc(f.credit.split(', ')[1])}</a>)`).join(' · ')}</li>
