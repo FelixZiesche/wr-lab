@@ -287,7 +287,9 @@ export function bindBoerse(root){
   const steuere=patch=>L().updateRoom(code(),patch).catch(e=>{console.warn('Börse',e);zeigeHinweis('Keine Verbindung zum Lernraum. Versuch es noch einmal.')});
   const spieler=()=>(raum.zustand().spieler||[]);
   function zuteilen(alt){const z={...(alt||{})},n=Array(6).fill(0);Object.values(z).forEach(w=>n[w]++);
-    spieler().forEach(p=>{if(p.uid in z)return;let best=REIHE[0];REIHE.forEach(w=>{if(n[w]<n[best])best=w});z[p.uid]=best;n[best]++});return z}
+    // in der Reihenfolge des Beitritts (genau auf die Millisekunde, die Teilnehmerliste sortiert nur nach Sekunden)
+    const ms=p=>p.joinedAt&&p.joinedAt.toMillis?p.joinedAt.toMillis():Infinity;
+    [...spieler()].sort((a,b)=>ms(a)-ms(b)).forEach(p=>{if(p.uid in z)return;let best=REIHE[0];REIHE.forEach(w=>{if(n[w]<n[best])best=w});z[p.uid]=best;n[best]++});return z}
   // Später Beigetretene bekommen ihr Werk, sobald das Gerät der Lehrkraft sie sieht
   function nachzuteilen(){const r=R();if(!lk()||!livePhase()||livePhase()==='eh-ende')return;const z=(r.decisions[0]||{}).z||{};
     if(spieler().some(p=>!(p.uid in z))){const d=[...r.decisions];d[0]={z:zuteilen(z)};steuere({decisions:d})}}
