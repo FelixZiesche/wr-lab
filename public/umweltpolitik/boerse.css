@@ -1,0 +1,87 @@
+/* CO2-Börse Thüringen (boerse.js): Werk-Grafik, Zertifikate, Börsendiagramm und Auswertung.
+   Farben als M3 Custom Colors (harmonisiert, hell und dunkel): co2 = Ausstoß (grau-braun), zert = Zertifikate (blau),
+   angebot = Verkaufsangebote (grün), nachfrage = Kaufgebote (orange). Sonst nur M3-Farbrollen. */
+:root{--md-eh-co2:#6d5e51;--md-eh-co2-container:#f5ddcb;--md-eh-zert:#3a5ba9;--md-eh-zert-container:#dae2ff;
+  --md-eh-angebot:#2e6c32;--md-eh-angebot-container:#b0f3ab;--md-eh-nachfrage:#9a4600;--md-eh-nachfrage-container:#ffdbc8;--md-eh-rauch:#9e938a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--md-eh-co2:#d8c2b0;--md-eh-co2-container:#54463a;--md-eh-zert:#b1c5ff;--md-eh-zert-container:#1f428f;
+  --md-eh-angebot:#95d78f;--md-eh-angebot-container:#14521c;--md-eh-nachfrage:#ffb68b;--md-eh-nachfrage-container:#753400;--md-eh-rauch:#6f655d}}
+:root[data-theme="dark"]{--md-eh-co2:#d8c2b0;--md-eh-co2-container:#54463a;--md-eh-zert:#b1c5ff;--md-eh-zert-container:#1f428f;
+  --md-eh-angebot:#95d78f;--md-eh-angebot-container:#14521c;--md-eh-nachfrage:#ffb68b;--md-eh-nachfrage-container:#753400;--md-eh-rauch:#6f655d}
+
+.eh{gap:16px}
+.eh-intro{background:var(--md-surface-container);border-radius:var(--r-xl);padding:16px 20px}
+.eh-kopf{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.eh-kopf .pill{margin-left:auto}
+.eh-jahr{font-size:2rem;line-height:1;font-weight:700;color:var(--md-on-primary-container);background:var(--md-primary-container);border-radius:var(--r-l);padding:8px 12px}
+.eh-news{display:flex;gap:6px;align-items:flex-start;background:var(--md-surface-container-low);border-radius:var(--r-m);padding:8px 12px}
+
+/* Werk */
+.eh-karte{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:16px;align-items:center;background:var(--md-surface-container);border-radius:var(--r-xl);padding:12px 16px}
+@media (max-width:599px){.eh-karte{grid-template-columns:1fr}.eh-karte-bild{max-width:200px}}
+.eh-werk{width:100%;height:auto;display:block}
+.eh-werk .eh-halle{fill:var(--md-on-surface-variant)}
+.eh-werk .eh-schlot{fill:var(--md-outline)}
+.eh-werk .eh-fenster{fill:var(--md-warn-container)}
+.eh-werk .eh-boden{fill:var(--md-outline-variant)}
+.eh-werk .eh-rauch circle{fill:var(--md-eh-rauch);opacity:.75;transition:opacity .3s var(--ease)}
+.eh-kosten{display:flex;align-items:center;gap:6px;font-size:1rem}
+.eh-wahl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.eh-wahl-k{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:1px solid var(--md-outline-variant);background:var(--md-surface-container-low);color:var(--md-on-surface);border-radius:var(--r-l);padding:12px;cursor:pointer;font:inherit;min-height:48px}
+.eh-wahl-k:hover{background:var(--md-surface-container-high)}
+.eh-wahl-k:focus-visible{outline:3px solid var(--md-primary);outline-offset:2px}
+.eh-werk.klein{max-width:120px}
+
+/* Ausstoß und Zertifikate als Kästchen */
+.eh-leisten{display:grid;gap:6px}
+.eh-leiste-z{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center}
+.eh-kaest{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.eh-kaest span{height:20px;border-radius:4px;border:1px dashed var(--md-outline-variant)}
+.eh-kaest .co2{background:var(--md-eh-co2);border-color:var(--md-eh-co2)}
+.eh-kaest .zert{background:var(--md-eh-zert);border-color:var(--md-eh-zert)}
+.eh-kaest .zert.neu{background:var(--md-eh-zert-container);border:2px solid var(--md-eh-zert)}
+.eh-form .pill{font-size:.875rem;padding:4px 12px}
+
+/* Ergebnis */
+.eh-ticker{display:flex;flex-direction:column;align-items:flex-start;gap:2px;background:var(--md-inverse-surface);color:var(--md-inverse-on-surface);border-radius:var(--r-xl);padding:12px 20px}
+.eh-preis{font-size:2.75rem;line-height:1.1;font-weight:700}
+.eh-grid{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media (min-width:1000px){.eh-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.eh-fig{margin:0;display:flex;flex-direction:column;gap:8px}
+.eh-chart svg{display:block;max-width:100%;height:auto}
+.eh-chart text{fill:var(--md-on-surface-variant)}
+.eh-chart .eh-gitter{stroke:var(--md-outline-variant);stroke-width:1}
+.eh-chart .eh-angebot{fill:none;stroke:var(--md-eh-angebot);stroke-width:3;stroke-linejoin:round}
+.eh-chart .eh-nachfrage{fill:none;stroke:var(--md-eh-nachfrage);stroke-width:3;stroke-linejoin:round}
+.eh-chart .eh-l-ang{fill:var(--md-eh-angebot)}.eh-chart .eh-l-nach{fill:var(--md-eh-nachfrage)}
+.eh-chart .eh-gehandelt{fill:var(--md-surface-container-highest);opacity:.8}
+.eh-chart .eh-preislinie{stroke:var(--md-on-surface);stroke-width:2;stroke-dasharray:6 4}
+.eh-chart .eh-preistext{fill:var(--md-on-surface)}
+.eh-sparbalken,.eh-vergleich{display:grid;gap:8px}
+.eh-sb,.eh-vg{display:grid;grid-template-columns:minmax(7em,auto) minmax(0,1fr) auto;gap:8px;align-items:center}
+.eh-vg{grid-template-columns:minmax(9em,15em) minmax(0,1fr) auto}
+@media (max-width:599px){.eh-vg{grid-template-columns:1fr auto}.eh-vg .eh-sb-bahn{grid-column:1/-1;grid-row:2}}
+.eh-sb-bahn{height:16px;border-radius:var(--r-full);background:var(--md-surface-container-highest);overflow:hidden}
+.eh-sb-fuell{display:block;height:100%;border-radius:inherit;transition:width .6s var(--ease)}
+.eh-sb-fuell.billig,.eh-dot.billig{background:var(--md-eh-angebot)}
+.eh-sb-fuell.teuer,.eh-dot.teuer{background:var(--md-eh-nachfrage)}
+.eh-sb-fuell.auflage{background:var(--md-outline)}
+.eh-sb-fuell.handel{background:var(--md-eh-zert)}
+.eh-sb-fuell.best{background:var(--md-eh-angebot)}
+.eh-dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:baseline;margin:0 2px 0 8px}
+.eh-dot:first-child{margin-left:0}
+.eh-mein{background:var(--md-surface-container);border-radius:var(--r-xl);padding:12px 16px}
+.eh-rechnung{width:100%;border-collapse:collapse;font-size:.875rem}
+.eh-rechnung td{padding:4px 0;border-bottom:1px solid var(--md-outline-variant)}
+.eh-rechnung td.num{text-align:right;padding-left:12px;white-space:nowrap}
+.eh-rechnung .summe td{font-weight:600;border-bottom:2px solid var(--md-on-surface)}
+.eh-ersparnis{display:flex;align-items:center;gap:8px;border-radius:var(--r-l);padding:10px 14px;margin:0}
+.eh-ersparnis.plus{background:var(--md-ok-container);color:var(--md-on-ok-container)}
+.eh-ersparnis.minus{background:var(--md-error-container);color:var(--md-on-error-container)}
+.eh-warte{display:flex;gap:12px;align-items:center;background:var(--md-surface-container);border-radius:var(--r-xl);padding:16px 20px}
+.eh-warte>.ms{font-size:32px;color:var(--md-primary)}
+.eh-zaehler{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.eh-verteilung{display:flex;flex-wrap:wrap;gap:6px}
+.eh-preisweg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;height:200px}
+.eh-pw{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;text-align:center}
+.eh-pw-saeule{display:block;width:min(72px,70%);background:var(--md-eh-zert);border-radius:var(--r-m) var(--r-m) 4px 4px;max-height:calc(100% - 3.5em);transition:height .6s var(--ease)}
+@media (prefers-reduced-motion: reduce){.eh-sb-fuell,.eh-pw-saeule,.eh-werk .eh-rauch circle{transition:none}}
