@@ -106,5 +106,16 @@ export const THEMEN = [
     bild: 'umweltpolitik/img/tankstelle.jpg',
     alt: 'Eine Person in roter Jacke tankt ein Auto an der Zapfsäule',
     foto: 'engin akyurt / Unsplash'
+  },
+  {
+    id: 'konjunktur',
+    titel: 'Konjunktur und Konjunkturpolitik',
+    stufe: 11,
+    bereich: 'VWL',
+    text: 'Wie geht es der Wirtschaft? Vier Stimmen aus Thüringen im Konjunkturzyklus, Früh- und Spätindikatoren, drei Wege der Konjunkturpolitik und ein Wissenscheck als Klassen-Quiz mit Rangliste.',
+    stichworte: ['Konjunkturzyklus', 'Indikatoren', 'Leitzins', 'Klassen-Quiz'],
+    bild: 'konjunktur/img/hafen.jpg',
+    alt: 'Großes Containerschiff an den Kränen eines Containerterminals im Hamburger Hafen',
+    foto: 'Jacob Meissner / Unsplash'
   }
 ];

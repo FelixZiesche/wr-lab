@@ -1,0 +1,19 @@
+/* Lernwerkstatt Konjunktur: Farben der beiden Kapitel (M3 Custom Colors, harmonisiert mit der Primärfarbe)
+   d = Diagnose (blaugrün), t = Therapie (violett) und die Startseite. */
+:root{--md-kj-d:#006a6a;--md-on-kj-d:#ffffff;--md-kj-d-container:#9cf1f0;--md-on-kj-d-container:#002020;
+  --md-kj-t:#6750a4;--md-on-kj-t:#ffffff;--md-kj-t-container:#e9ddff;--md-on-kj-t-container:#22005d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--md-kj-d:#80d5d4;--md-on-kj-d:#003737;--md-kj-d-container:#004f4f;--md-on-kj-d-container:#9cf1f0;--md-kj-t:#cfbcff;--md-on-kj-t:#381e72;--md-kj-t-container:#4f378a;--md-on-kj-t-container:#e9ddff}}
+:root[data-theme="dark"]{--md-kj-d:#80d5d4;--md-on-kj-d:#003737;--md-kj-d-container:#004f4f;--md-on-kj-d-container:#9cf1f0;--md-kj-t:#cfbcff;--md-on-kj-t:#381e72;--md-kj-t-container:#4f378a;--md-on-kj-t-container:#e9ddff}
+
+/* Farbpunkte auf den Werkstatt-Karten */
+.kj-dot{width:12px;height:12px;border-radius:50%;flex:none}
+.kj-dot.d{background:var(--md-kj-d)}.kj-dot.t{background:var(--md-kj-t)}
+
+/* Startseite */
+.kj-start-grid{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+@media (min-width:900px){.kj-start-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.banner .credit a{color:inherit}
+.kj-zahl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--md-kj-d-container);color:var(--md-on-kj-d-container);border-radius:var(--r-xl);padding:16px 20px}
+.kj-zahl .display-s{font-weight:600}
+.kj-zahl .muted{color:inherit;opacity:.85}
+@media (max-width:599px){.kj-zahl{grid-template-columns:1fr;gap:4px}}
