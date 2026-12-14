@@ -10,6 +10,7 @@ arrow_downward
 arrow_forward
 arrow_upward
 assignment
+attractions
 auto_awesome
 backpack
 badge
@@ -69,6 +70,7 @@ family_restroom
 fast_forward
 favorite
 fence
+fingerprint
 fitness_center
 flag
 flight
@@ -132,6 +134,7 @@ pause
 payments
 pedal_bike
 pentagon
+percent
 person
 person_remove
 person_search
@@ -177,6 +180,7 @@ speaker
 sports_esports
 sports_soccer
 square
+star
 steps
 stop_circle
 storefront
@@ -189,6 +193,7 @@ table_view
 tablet
 task_alt
 theater_comedy
+thermostat
 thumb_down
 thumb_up
 tips_and_updates
@@ -196,6 +201,7 @@ touch_app
 toys
 traffic
 train
+trending_down
 trending_flat
 trending_up
 two_wheeler
