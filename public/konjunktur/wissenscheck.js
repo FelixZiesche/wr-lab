@@ -47,7 +47,7 @@ export const WISSENSCHECK={
     o:['Tiefpunkt','Boom','Aufschwung','Abschwung'],r:0,
     fehler:{1:'Im Boom wären die Hallen voll und Fachkräfte gesucht.',2:'Im Aufschwung steigen die Aufträge wieder und Betriebe stellen ein.',3:'Im Abschwung sinken die Aufträge. Seit Monaten Kurzarbeit und eine halb leere Halle zeigen aber schon den Tiefpunkt.'},
     e:'Niedrige Auslastung, Kurzarbeit und keine Einstellungen kennzeichnen den Tiefpunkt. Autozulieferer leiden 2026 unter hohen Energiepreisen und dem Wandel zum E-Auto.'},
-  {afb:2,art:'mehrfach',p:2,werkstatt:'zyklus',material:'Konjunktur-Cockpit Dezember 2026: ifo-Geschäftsklima 90,6 Punkte (Oktober 90,1), Auftragseingang September +4,4 %, BIP 3. Quartal +0,2 % (2. Quartal +0,3 %), Arbeitslosenquote Thüringen 6,3 % (Vorjahr 6,2 %).',
+  {afb:2,art:'mehrfach',p:2,werkstatt:'zyklus',material:'Konjunktur-Cockpit Dezember 2026: ifo-Geschäftsklima 90,6 Punkte (Oktober 90,1), Auftragseingang September +4,4 %, BIP 3. Quartal +0,1 % (2. Quartal +0,3 %), Arbeitslosenquote Thüringen 6,3 % (Vorjahr 6,2 %).',
     f:'Welche Werte sprechen dafür, dass Deutschland den Tiefpunkt verlässt?',
     o:['Das ifo-Geschäftsklima steigt.','Der Auftragseingang der Industrie steigt.','Die Arbeitslosenquote in Thüringen liegt über dem Vorjahr.','Das BIP wächst von Quartal zu Quartal schwächer.'],r:[0,1],
     fehler:{2:'Die Arbeitslosenquote ist ein Spätindikator. Dass sie noch steigt, spricht nicht gegen einen Aufschwung, aber auch nicht dafür.',3:'Schwächeres Wachstum spricht eher gegen einen kräftigen Aufschwung. Darum ist der Aufschwung 2026 nur schmal.'},
