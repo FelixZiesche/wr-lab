@@ -4,7 +4,7 @@
 export const STAND='Dezember 2026';
 export const ZAHLEN={
   ifo:90.6,         // ifo-Geschäftsklima November 2026 (Oktober 90,1), höchster Stand seit Frühjahr 2023
-  bipQ3:0.2,        // BIP 3. Quartal 2026 zum Vorquartal (1. Quartal 0,4 %, 2. Quartal 0,3 %)
+  bipQ3:0.1,        // BIP 3. Quartal 2026 zum Vorquartal, ausführliches Ergebnis 25.11.2026 (1. Quartal 0,4 %, 2. Quartal 0,3 %)
   alqTh:6.3,        // Arbeitslosenquote Thüringen November 2026 (Vorjahr 6,2 %)
   leitzins:2.5      // Einlagenzins der EZB seit September 2026
 };
