@@ -135,6 +135,7 @@ function binde(box){
   function zeige(fokus){
     const R=fahrt(st.E),t=R.length;
     if(!st.los){buehne.innerHTML=`${szeneHTML([],0,null)}
+      <figure class="kj-fig kj-intro-bild"><img src="img/achterbahn.jpg" alt="Rote Achterbahn mit jubelnden Arbeitern in blauen Latzhosen über bewaldeten Hügeln, auf einem Berg eine Burg" width="1200" height="675"><figcaption>KI-generiertes Bild</figcaption></figure>
       <div class="kj-intro stack"><p class="body-l">Du bist <b>Ingenieur der Konjunktur-Achterbahn</b>. Im Wagen sitzen die ${BAHN.leute} Beschäftigten von <b>${BAHN.firma}</b>, einem Fahrradbauer aus ${BAHN.ort} (fiktiv). Die Strecke hat ${N} Abschnitte, jeder ist ein halbes Jahr.</p>
       <ul class="kj-regeln"><li><span class="ms" aria-hidden="true">trending_down</span><span><b>Zu steile Abfahrt = Rezession.</b> Leute fliegen aus dem Wagen, sie verlieren ihren Job.</span></li>
         <li><span class="ms" aria-hidden="true">local_fire_department</span><span><b>Zu steiler Anstieg = Looping.</b> Die Wirtschaft überhitzt, die Preise steigen.</span></li>

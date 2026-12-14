@@ -130,7 +130,8 @@ Neben den Lernwerkstätten (Werkstätten nach Bereichen) gibt es die **Lernstrec
 
 ## Bilder
 
-- **Echte Fotos**, keine KI-Bilder, mit freier Lizenz: Unsplash, Pexels oder Wikimedia Commons (CC BY / CC BY-SA / CC0). Motive möglichst aus Thüringen.
+- **Echte Fotos** mit freier Lizenz: Unsplash, Pexels oder Wikimedia Commons (CC BY / CC BY-SA / CC0). Motive möglichst aus Thüringen.
+- **KI-Bilder** sind seit 14.12.2026 mit Freigabe der Lehrkraft erlaubt (Bild-API über OpenRouter, Skill godbild), z. B. für nachgestellte Szenen in Spielen. Sie tragen am Bild den Hinweis „KI-generiertes Bild“ und stehen in Quellenliste und README als KI-generiert. Echte Ereignisse, Orte als Beleg und echte Personen weiter nur mit echten Fotos.
 - **Jedes Foto hat einen Bildnachweis an drei Stellen:**
   1. direkt am Bild (`<figcaption>Foto: Name / Quelle</figcaption>`)
   2. in der Quellenliste des Themas
