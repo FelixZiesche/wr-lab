@@ -3,7 +3,7 @@
 import { test, expect, device } from './helpers.mjs';
 
 const KJ = '/konjunktur/';
-const TITEL = { zyklus: 'Konjunkturzyklus und Indikatoren', wege: 'Drei Wege der Konjunkturpolitik', wissenscheck: 'Wissenscheck' };
+const TITEL = { detektiv: 'Konjunktur-Detektiv', achterbahn: 'Achterbahn-Ingenieur', zyklus: 'Konjunkturzyklus und Indikatoren', wege: 'Drei Wege der Konjunkturpolitik', wissenscheck: 'Wissenscheck' };
 
 async function beitreten(browser, code, nick) {
   const s = await device(browser, { viewport: { width: 390, height: 844 } });
@@ -41,6 +41,60 @@ test('Alle Werkstätten öffnen sich über ihre Adresse', async ({ page }) => {
     await expect(page.locator('#modal-title'), id).toHaveText(titel);
   }
   await expect(page.locator('[data-wc="wissenscheck"] .wc-a')).toHaveCount(20);
+});
+
+test('Konjunktur-Detektiv: Akte lösen, Jahr aufdecken, nach fünf Akten Auswertung auf der BIP-Kurve', async ({ page }) => {
+  await page.goto(`${KJ}#detektiv`);
+  const d = page.locator('[data-kj-det]');
+  await expect(d.locator('.kj-schwarz')).toBeVisible();
+  await d.locator('[data-phase="tief"]').click();
+  await expect(d.locator('.kj-fb')).toContainText('Richtig: Tiefpunkt');
+  await d.locator('[data-weiter]').click();
+  await d.locator('[data-mittel="0"]').click();
+  await expect(d.locator('.kj-fb')).toContainText('Treffer');
+  await d.locator('[data-weiter]').click();
+  await d.locator('[data-jahr-r]').fill('2009');
+  await d.locator('[data-jahr-ok]').click();
+  await expect(d.locator('.kj-aufl')).toContainText('Das war 2009');
+  await expect(d.locator('.kj-aufl')).toContainText('6 von 6 Punkten');
+  for (let i = 1; i < 5; i++) {
+    await d.locator('[data-naechste]').click();
+    await d.locator('[data-phase]').first().click();
+    await d.locator('[data-weiter]').click();
+    await d.locator('[data-mittel]').first().click();
+    await d.locator('[data-weiter]').click();
+    await d.locator('[data-jahr-ok]').click();
+  }
+  await d.locator('[data-naechste]').click();
+  await expect(d.locator('.kj-rang')).toContainText('von 30 Punkten');
+  await expect(d.locator('.kj-bip-s.fall')).toHaveCount(5);
+  // Spielstand bleibt nach dem Neuladen erhalten
+  await page.reload();
+  await expect(page.locator('[data-kj-det] .kj-rang')).toBeVisible();
+});
+
+test('Achterbahn-Ingenieur: acht Abschnitte, Hebel wirken verzögert, Auswertung mit Sternen', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${KJ}#achterbahn`);
+  const a = page.locator('[data-kj-bahn]');
+  await a.locator('[data-start]').click();
+  // Gute Strategie: früh Gas geben, rechtzeitig bremsen
+  const plan = [[-1, 0, 0], [-1, 1, -1], [0, 0, 0], [1, -1, 0], [1, -1, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]];
+  for (const [t, [z, g, s]] of plan.entries()) {
+    await expect(a.locator('h4')).toContainText(`Abschnitt ${t + 1} von 8`);
+    for (const [k, v] of [['z', z], ['g', g], ['s', s]]) await a.locator(`[data-hebel="${k}"][data-w="${v}"]`).click();
+    await a.locator('[data-fahr]').click();
+    await expect(a.locator('.kj-teile')).toBeVisible();
+    await a.locator('[data-weiter]').click();
+  }
+  await expect(a.locator('.kj-sterne')).toHaveAttribute('aria-label', '3 von 3 Sternen');
+  await a.locator('[data-nochmal]').click();
+  // Ohne Eingriff: Rezession im dritten Abschnitt
+  for (let t = 0; t < 3; t++) {
+    await a.locator('[data-fahr]').click();
+    if (t < 2) await a.locator('[data-weiter]').click();
+  }
+  await expect(a.locator('.kj-fb')).toContainText('Rezession');
 });
 
 test('Phasen zuordnen, Hefteintrag ausfüllen und Test zu den drei Wegen prüfen', async ({ page }) => {
