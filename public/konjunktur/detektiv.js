@@ -6,7 +6,7 @@
 //   bindDetektiv(root)    macht sie interaktiv
 import { $, $$, esc, fmt, store } from '../shared/js/ui.js';
 import { AKTEN, MITTEL, PHASEN, BIP } from './daten.js';
-import { szene, kopf, welle } from './bilder.js';
+import { kopf, welle } from './bilder.js';
 
 const KEY='kj-detektiv', MAX=6;
 const ART={frueh:'Frühindikator',praesenz:'Präsenzindikator',spaet:'Spätindikator'};
@@ -38,7 +38,7 @@ function akteHTML(a,i,offen){
   return `<article class="kj-akte" aria-label="Fallakte ${i+1}">
     <header class="kj-akte-kopf"><span class="ms" aria-hidden="true">folder_open</span><span class="title-m">Fallakte ${i+1}</span>
       <span class="kj-jahr">${offen?`<span class="kj-stempel">${a.jahr}</span>`:'Jahr: <span class="kj-schwarz" aria-label="geschwärzt">████</span>'}</span></header>
-    <figure class="kj-fig">${szene(a.bild,a.alt)}<figcaption>Illustration: WR-Lab</figcaption></figure>
+    <figure class="kj-fig"><img src="img/${a.bild}.jpg" alt="${esc(a.alt)}" width="1200" height="675" loading="lazy"><figcaption>KI-generiertes Bild (Szenario)</figcaption></figure>
     <div class="kj-schnipsel">${a.schlagzeilen.map((s,k)=>`<p class="kj-zeitung z${k}">${esc(s)}</p>`).join('')}<p class="small muted">Schlagzeilen nachgestellt</p></div>
     <h4 class="title-s kj-beweise-t"><span class="ms sm" aria-hidden="true">fingerprint</span>Beweisstücke</h4>
     <div class="kj-beweise">${a.ind.map(b=>`<div class="kj-beweis ${b.art}"><span class="kj-tag">${ART[b.art]}</span>

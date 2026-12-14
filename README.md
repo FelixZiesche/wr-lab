@@ -412,6 +412,7 @@ Die Fotos zum Magischen Sechseck, zur Umweltpolitik und zur Konjunktur stammen v
   - Tankstelle: engin akyurt (dieselbe Datei wie beim Magischen Sechseck, auch Startseite und Vorschaubild beim Teilen)
 - **Konjunktur und Konjunkturpolitik:**
   - Containerschiff im Hamburger Hafen: Jacob Meissner (dieselbe Datei wie beim Magischen Sechseck, auch Startseite und Vorschaubild beim Teilen)
+  - KI-generierte Bilder (Bild-API über OpenRouter, mit Freigabe der Lehrkraft vom 14.12.2026, keine echten Aufnahmen): Fallakten des Konjunktur-Detektivs (Autowerk mit unverkauften Neuwagen, Maschinenbau-Halle, leere Altstadt, Bäckerei mit Gasofen, stillstehende Kunststofffertigung) und Titelbild des Achterbahn-Ingenieurs
 - **Magisches Sechseck, Szenen:**
   - Tankstelle: engin akyurt
   - Containerschiff im Hamburger Hafen: Jacob Meissner
