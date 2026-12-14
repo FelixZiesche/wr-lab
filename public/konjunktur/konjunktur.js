@@ -157,7 +157,7 @@ function startHTML(){
 const QUELLEN=[
   'Unterrichtsmaterial der Lehrkraft: Konjunktur und Konjunkturpolitik, 2 Doppelstunden (Folien, Arbeitsblätter, Hefteinträge; Zahlen gerundet)',
   'ifo Institut: ifo-Geschäftsklima November 2026, 90,6 Punkte (Oktober 90,1)',
-  'Statistisches Bundesamt: BIP 3. Quartal 2026 +0,2 % zum Vorquartal (30. Oktober 2026); Jahreswerte nach der Sommerüberarbeitung 2026; Auftragseingang September 2026 +4,4 %',
+  'Statistisches Bundesamt: BIP 3. Quartal 2026 +0,1 % zum Vorquartal (ausführliches Ergebnis vom 25. November 2026); Jahreswerte nach der Sommerüberarbeitung 2026; Auftragseingang September 2026 +4,4 %',
   'Bundesagentur für Arbeit, Regionaldirektion Sachsen-Anhalt-Thüringen: Arbeitslosenquote Thüringen November 2026 6,3 % (Vorjahr 6,2 %)',
   'Europäische Zentralbank: Einlagenzins 2,5 % nach Erhöhungen im Juni und September 2026; Euroraum mit 21 Ländern',
   'Sachverständigenrat, Jahresgutachten vom 11. November 2026: Wachstum 2026 +1,3 %, 2027 +1,0 %',

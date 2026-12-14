@@ -14,7 +14,7 @@ export const HINWEISE={
       <li>Den Wissenscheck öffnen und das Klassen-Quiz starten. Gespielt werden die geschlossenen Aufgaben (Auswahl, Mehrfachauswahl, Richtig oder falsch, Rechnen).</li>
       <li>Am Ende der ersten Doppelstunde nur die Fragen zu Konjunkturzyklus und Indikatoren spielen (Anzahl begrenzen), nach der zweiten alle.</li></ol>`,
     'Die offenen Aufgaben (Zuordnen, Reihenfolge, Beurteilen) laufen nicht im Quiz. Sie eignen sich als Hausaufgabe: Die Punkte erscheinen im Dashboard, Texte nicht.',
-    'Stand der Zahlen: Dezember 2026. ifo-Geschäftsklima November 90,6; BIP 3. Quartal +0,2 %; Arbeitslosenquote Thüringen November 6,3 %; EZB-Einlagenzins 2,5 %. Neue Werte am 17.12.2026 (ifo, EZB).']
+    'Stand der Zahlen: Dezember 2026. ifo-Geschäftsklima November 90,6; BIP 3. Quartal +0,1 %; Arbeitslosenquote Thüringen November 6,3 %; EZB-Einlagenzins 2,5 %. Neue Werte am 17.12.2026 (ifo, EZB).']
 };
 
 export const WAND={
