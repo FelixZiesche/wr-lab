@@ -7,11 +7,17 @@ import { schreibfeld, lueckentext, wissenscheck, impuls, zuordnen, test } from '
 import { STAND, ZAHLEN, FOTO } from './daten.js';
 import { HINWEISE, WAND, IMPULS } from './wand.js';
 import { WISSENSCHECK } from './wissenscheck.js';
+import { detektiv, bindDetektiv } from './detektiv.js';
+import { achterbahn, bindAchterbahn } from './achterbahn.js';
 
 const P='kj';
 
 /* ---------- Merksätze ---------- */
 const MS={
+  detektiv:['Die Phase erkennt man nie an einer Zahl allein: Früh-, Präsenz- und Spätindikatoren ergeben zusammen das Bild, wie bei einem Detektiv die Beweisstücke.',
+    'Jede Krise braucht ihre eigene Therapie: Fehlt Nachfrage (2009, 2020), gibt der Staat Gas. Steigen die Preise (2011, 2022), bremst die EZB mit höheren Zinsen. Drücken die Kosten (2023), hilft Angebotspolitik.'],
+  achterbahn:['Konjunkturpolitik wirkt mit Verzögerung: Staatsausgaben nach einigen Monaten, der Leitzins oft erst nach ein bis zwei Jahren. Wer zu spät gegensteuert oder zu lange Gas gibt, verstärkt den nächsten Ausschlag (prozyklisch).',
+    'Antizyklisch heißt: im Abschwung früh Gas geben und im Aufschwung rechtzeitig bremsen. Bei einem Energieschock entsteht ein Zielkonflikt zwischen Wachstum und stabilen Preisen.'],
   zyklus:['Konjunktur sind die Schwankungen der Wirtschaft um den langfristigen Wachstumstrend. Ein Zyklus hat vier Phasen: Aufschwung, Boom, Abschwung und Tiefpunkt.',
     'Frühindikatoren wie das ifo-Geschäftsklima zeigen die künftige Entwicklung, Präsenzindikatoren wie das BIP die aktuelle Lage, Spätindikatoren wie die Arbeitslosenquote reagieren verzögert.'],
   wege:['Nachfragepolitik: Der Staat gibt in der Krise mehr aus, notfalls auf Kredit, und spart im Boom (antizyklisch). Angebotspolitik verbessert dauerhaft die Bedingungen für Unternehmen.',
@@ -47,8 +53,8 @@ const CH={1:['Kapitel 1 – Diagnose','Konjunkturzyklus, Phasen und Indikatoren'
   3:['Kapitel 3 – Wissenscheck','Allein oder als Klassen-Quiz mit Rangliste']};
 const DEST=[
   {id:'start',icon:'home',label:'Start',title:'Lernwerkstatt Konjunktur',kurz:'Konjunktur',render:startHTML},
-  {id:'diagnose',icon:'show_chart',label:'Diagnose',title:'Diagnose: Wie geht es der Wirtschaft?',kurz:'Diagnose',ch:[1],desc:'Stimmen aus Thüringen, Indikatoren und der Hefteintrag'},
-  {id:'therapie',icon:'account_balance',label:'Therapie',title:'Therapie: Was sollen Staat und EZB tun?',kurz:'Therapie',ch:[2],desc:'Fünf Maßnahmen, drei Wege und der Hefteintrag'},
+  {id:'diagnose',icon:'show_chart',label:'Diagnose',title:'Diagnose: Wie geht es der Wirtschaft?',kurz:'Diagnose',ch:[1],desc:'Konjunktur-Detektiv mit echten Fallakten, Stimmen aus Thüringen, Indikatoren und der Hefteintrag'},
+  {id:'therapie',icon:'account_balance',label:'Therapie',title:'Therapie: Was sollen Staat und EZB tun?',kurz:'Therapie',ch:[2],desc:'Achterbahn-Ingenieur, fünf Maßnahmen, drei Wege und der Hefteintrag'},
   {id:'wissen',icon:'school',label:'Wissen',title:'Wissenscheck und Begriffe',ch:[3],render:wissenHTML,desc:'Wissenscheck mit Klassen-Quiz und Fachbegriffe'}
 ];
 const dot=k=>`<span class="kj-dot ${k}" aria-hidden="true"></span>`;
@@ -78,6 +84,15 @@ const {tool,erkHTML,bindErk,openTool,chapterHTML}=W;
 function nachweis(k){const f=FOTO[k];const [wer,lizenz]=f.credit.split(', ');
   return `Foto: <a href="${f.link}" rel="noopener" target="_blank">${esc(wer)}</a>, <a href="${f.lizenz}" rel="noopener" target="_blank">${esc(lizenz)}</a>`}
 
+/* 1 Diagnose: Konjunktur-Detektiv */
+tool({id:'detektiv',ch:1,farben:['d'],hinweise:HINWEISE.detektiv,title:'Konjunktur-Detektiv',sub:'Fünf Fallakten aus echten Jahren, das Jahr ist geschwärzt: Phase erkennen, Mittel wählen, Jahr tippen',
+html(){return `<p class="task"><b>Auftrag:</b> Du bist Detektiv der Konjunktur. In jeder Akte ist das Jahr geschwärzt. Lies die Beweisstücke, bestimme die Phase, empfiehl ein Mittel und tippe das Jahr. Dann wird die Akte geöffnet.</p>
+${detektiv()}
+${schreibfeld(WAND.detektiv)}
+${impuls(IMPULS.detektiv)}
+${erkHTML('detektiv')}`},
+init(root){bindDetektiv(root);bindErk(root)}});
+
 /* 1 Diagnose: Konjunkturzyklus und Indikatoren */
 tool({id:'zyklus',ch:1,farben:['d'],hinweise:HINWEISE.zyklus,title:'Konjunkturzyklus und Indikatoren',sub:'Wer steckt in welcher Phase? Dazu der Hefteintrag zu Konjunktur und Indikatoren',
 html(){return `<p class="task"><b>Auftrag:</b> Ordne die vier Stimmen aus Thüringen einer Konjunkturphase zu und die beiden Kennzahlen der passenden Art von Indikator. Vervollständige dann den Hefteintrag, er ist derselbe wie auf deinem Arbeitsblatt.</p>
@@ -104,6 +119,15 @@ ${schreibfeld(WAND.zyklus)}
 ${impuls(IMPULS.zyklus)}
 ${erkHTML('zyklus')}`},
 init(root){bindErk(root)}});
+
+/* 2 Therapie: Achterbahn-Ingenieur */
+tool({id:'achterbahn',ch:2,farben:['t'],hinweise:HINWEISE.achterbahn,title:'Achterbahn-Ingenieur',sub:'Bau die Konjunktur-Achterbahn mit Leitzins, Staatsausgaben und Steuern so, dass niemand rausfliegt',
+html(){return `<p class="task"><b>Auftrag:</b> Steuere die Konjunktur über acht Abschnitte. Stell vor jedem Abschnitt Leitzins, Staatsausgaben und Steuern. Achte auf die Verzögerung: Deine Hebel wirken erst später.</p>
+${achterbahn()}
+${schreibfeld(WAND.achterbahn)}
+${impuls(IMPULS.achterbahn)}
+${erkHTML('achterbahn')}`},
+init(root){bindAchterbahn(root);bindErk(root)}});
 
 /* 2 Therapie: drei Wege der Konjunkturpolitik */
 tool({id:'wege',ch:2,farben:['t'],hinweise:HINWEISE.wege,title:'Drei Wege der Konjunkturpolitik',sub:'Nachfrage, Angebot oder Zins? Fünf Maßnahmen und der Hefteintrag zur Konjunkturpolitik',
@@ -144,7 +168,7 @@ function startHTML(){
     <div class="stack">
       <div class="kj-zahl"><p class="display-s num">${fmt(ZAHLEN.ifo,1)}</p><p>Punkte zeigt das ifo-Geschäftsklima im November 2026, so viel wie seit Frühjahr 2023 nicht. Trotzdem sind in Thüringen ${fmt(ZAHLEN.alqTh,1)} % arbeitslos, mehr als vor einem Jahr. Wie passt das zusammen?<span class="small muted" style="display:block">Stand ${STAND}, Quellen unter „Wissen“</span></p></div>
       <p class="body-l">Erst die Diagnose, dann die Therapie: Wiederhole den Konjunkturzyklus, die Indikatoren und die drei Wege der Konjunkturpolitik. Dann teste dein Wissen, allein oder als Klassen-Quiz mit Rangliste.</p>
-      <div class="cta"><button class="fab" type="button" data-kj-tool="wissenscheck"><span class="ms" aria-hidden="true">quiz</span>Wissenscheck</button><button class="btn outlined" type="button" data-kj-tool="zyklus"><span class="ms" aria-hidden="true">show_chart</span>Diagnose wiederholen</button><button class="btn outlined" type="button" data-kj-tool="wege"><span class="ms" aria-hidden="true">account_balance</span>Therapie wiederholen</button></div></div>
+      <div class="cta"><button class="fab" type="button" data-kj-tool="wissenscheck"><span class="ms" aria-hidden="true">quiz</span>Wissenscheck</button><button class="btn outlined" type="button" data-kj-tool="detektiv"><span class="ms" aria-hidden="true">person_search</span>Konjunktur-Detektiv</button><button class="btn outlined" type="button" data-kj-tool="achterbahn"><span class="ms" aria-hidden="true">attractions</span>Achterbahn-Ingenieur</button><button class="btn outlined" type="button" data-kj-tool="zyklus"><span class="ms" aria-hidden="true">show_chart</span>Diagnose wiederholen</button><button class="btn outlined" type="button" data-kj-tool="wege"><span class="ms" aria-hidden="true">account_balance</span>Therapie wiederholen</button></div></div>
     <div class="panel stack"><h3 class="title-m">Was du danach kannst</h3><ul class="lernziele">
       <li><span class="ms" aria-hidden="true">check_circle</span><span>Konjunktur als Schwankung um den Trend erklären und die vier Phasen erkennen</span></li>
       <li><span class="ms" aria-hidden="true">check_circle</span><span>Früh-, Präsenz- und Spätindikatoren unterscheiden und die Lage im Dezember 2026 einschätzen</span></li>
@@ -161,12 +185,14 @@ const QUELLEN=[
   'Bundesagentur für Arbeit, Regionaldirektion Sachsen-Anhalt-Thüringen: Arbeitslosenquote Thüringen November 2026 6,3 % (Vorjahr 6,2 %)',
   'Europäische Zentralbank: Einlagenzins 2,5 % nach Erhöhungen im Juni und September 2026; Euroraum mit 21 Ländern',
   'Sachverständigenrat, Jahresgutachten vom 11. November 2026: Wachstum 2026 +1,3 %, 2027 +1,0 %',
+  'Konjunktur-Detektiv (Werte wie damals gemeldet, gerundet): Destatis (BIP, Inflation), ifo Institut (Geschäftsklima mit damaligem Basisjahr), Bundesagentur für Arbeit (Arbeitslose, Kurzarbeit), Europäische Zentralbank (Leitzins), Bundesregierung (Konjunkturpakete 2009, Corona-Hilfen 2020, Entlastungspakete 2022, Strompreispaket 2023), Bundesverfassungsgericht (Urteil zum Nachtragshaushalt, 15. November 2023)',
+  'Achterbahn-Ingenieur: vereinfachtes Modell (Szenario), Startwert Arbeitslosenquote Thüringen November 2026; Saale-Rad ist erfunden',
   'Sondervermögen Infrastruktur 500 Mrd. Euro, Anteil Thüringen rund 2,5 Mrd. Euro bis 2036 (Thüringer Landtag, Drucksache 8/2394)',
   'Lehrplan Wirtschaft und Recht, Gymnasium Thüringen: Klasse 11/12, Konjunkturpolitik (4.1.4) und Geldpolitik im europäischen Kontext (4.1.5)'];
 function sourcesHTML(){return `<section class="panel sources"><h3 class="title-m" style="color:var(--md-on-surface)">Quellen (Stand ${STAND})</h3><ul>${QUELLEN.map(q=>`<li>${q}</li>`).join('')}
   <li>Fotos: ${Object.values(FOTO).map(f=>`${esc(f.motiv)}: <a href="${f.link}" rel="noopener" target="_blank">${esc(f.credit.split(', ')[0])}</a> (<a href="${f.lizenz}" rel="noopener" target="_blank">${esc(f.credit.split(', ')[1])}</a>)`).join(' · ')}</li>
-  <li>Katrin, Lena, Murat und Sabine sind erfunden (Szenario). Ihre Lage ist typisch für Thüringen 2026.</li></ul>
-  <p>Merksätze und Ergebnisse werden nur in diesem Browser gespeichert. Im Lernraum gehen beim Wissenscheck und im Klassen-Quiz nur Punkte und die gewählte Antwort als kleine Zahl an die Datenbank des Raums.</p>
+  <li>Katrin, Lena, Murat, Sabine und die Stimmen in den Fallakten (Thomas, Anja, Enrico, Mandy, Steffen) sind erfunden (Szenario). Die Illustrationen im Konjunktur-Detektiv und die Achterbahn sind eigene Grafiken (WR-Lab). Ihre Lage ist typisch für Thüringen 2026.</li></ul>
+  <p>Merksätze, Ergebnisse und die Spielstände von Konjunktur-Detektiv und Achterbahn werden nur in diesem Browser gespeichert. Im Lernraum gehen beim Wissenscheck und im Klassen-Quiz nur Punkte und die gewählte Antwort als kleine Zahl an die Datenbank des Raums.</p>
   <div class="row"><button class="btn outlined small" id="reset" type="button"><span class="ms" aria-hidden="true">restart_alt</span>Merksätze zurücksetzen</button><span id="reset-confirm" class="row" hidden><button class="btn primary small" id="reset-yes" type="button">Ja, alles zurücksetzen</button><button class="btn text small" id="reset-no" type="button">Abbrechen</button></span></div></section>`}
 function wissenHTML(){const alle=['d','t'].map(dot).join('');
   return chapterHTML(3,`<button class="card" type="button" data-open="glossar"><span class="dots">${alle}</span><h3 class="title-m">Begriffe nachschlagen</h3><p>${GLOSS.length} Fachbegriffe mit Suche</p><span class="go">Öffnen<span class="ms sm" aria-hidden="true">arrow_forward</span></span></button><button class="card" type="button" data-open="wissen"><span class="dots">${alle}</span><h3 class="title-m">Mein Konjunktur-Wissen</h3><p>Alle Merksätze als Hefteintrag sammeln und kopieren</p><span class="go">Öffnen<span class="ms sm" aria-hidden="true">arrow_forward</span></span></button>`)+sourcesHTML()}
