@@ -4,6 +4,7 @@
 //   wellenHTML(), bindWellen(root)  Schockwellen: Ein Ereignis trifft den Kreislauf, Pfeile werden dicker oder dünner.
 //                                   Vorher stimmen die Schüler ab (allein oder live im Lernraum). Löst die Lehrkraft die
 //                                   Abstimmung auf, läuft die Welle auf allen Geräten, auch auf dem Beamer. Keine neuen Firestore-Felder.
+//   diagrammHTML(…), zeichnePfeile(…) Diagramm und Pfeile einzeln, auch für das Schema der Geldstadt (stadt.js)
 //   bauStand(n)                     gespeicherter Stand einer Stufe {ok:[…], art:{…}, r:{…}, gb}
 import { $, $$, esc, store, fmt } from '../shared/js/ui.js';
 import { raum } from '../shared/js/lernraum.js';
@@ -48,7 +49,7 @@ function stelle(p,t){
   for(let i=0;i<seg.length;i++){if(rest<=seg[i]){const f=rest/seg[i];return [p[i][0]+(p[i+1][0]-p[i][0])*f,p[i][1]+(p[i+1][1]-p[i][1])*f]}rest-=seg[i]}
   return p[p.length-1];
 }
-const breite=(w,d=0)=>Math.max(2,(w?3+Math.sqrt(w)*.75:5)*(1+.6*d));
+const breite=(w,d=0)=>Math.max(2,(w?3+Math.sqrt(Math.abs(w))*.75:5)*(1+.6*d));
 
 /* ---------- Zeichnen ---------- */
 // Sektoren werden einmal gezeichnet (sie sind die Knöpfe zum Einzeichnen), die Pfeile bei jeder Änderung neu.
@@ -62,12 +63,12 @@ function sektorenSVG(ids,neu=[],geister=[]){
       <text class="wk-sek-t" x="${-HW+48}" y="-2">${esc(k.t)}</text><text class="wk-sek-k" x="${-HW+48}" y="20">${esc(k.kurz)}</text></g>`}).join('');
 }
 const MARKER=['geld','gut','offen','plus','minus'].map(k=>`<marker id="wk-m-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path class="wk-mk-${k}" d="M0 0 L10 5 L0 10 z"/></marker>`).join('');
-function diagrammHTML(ids,neu,label,geister){
+export function diagrammHTML(ids,neu,label,geister){
   return `<svg class="wk-svg" viewBox="0 0 640 620" role="group" aria-label="${esc(label)}"><defs>${MARKER}</defs>
     <g data-wk-pfeile></g><g data-wk-sektoren>${sektorenSVG(ids,neu,geister)}</g><g data-wk-labels></g></svg>`;
 }
 // pfeile: [{id, art:'geld'|'gut'|'offen', wert, d:+1|−1|0, puls}], teilchen: Geld fließt sichtbar
-function zeichnePfeile(svg,pfeile,{teilchen=true,werte=false}={}){
+export function zeichnePfeile(svg,pfeile,{teilchen=true,werte=false}={}){
   const bewegt=teilchen&&!ruhig();
   $('[data-wk-pfeile]',svg).innerHTML=pfeile.map(f=>{const s=S[f.id],p=punkte(s),d=pfad(p),k=f.d>0?'plus':f.d<0?'minus':f.art;
     const dur=Math.max(1.2,3.2-(f.d||0)*1.1);
@@ -77,12 +78,12 @@ function zeichnePfeile(svg,pfeile,{teilchen=true,werte=false}={}){
   // Auf dem Handy ist das Diagramm nur halb so breit: dort größere Kürzel
   const g=matchMedia('(max-width:599px)').matches?1.4:1,hh=Math.round(15*g);
   $('[data-wk-labels]',svg).innerHTML=pfeile.map(f=>{const s=S[f.id],[x,y]=stelle(punkte(s),s.lt??.5),k=f.d>0?'plus':f.d<0?'minus':f.art;
-    const t=(f.d>0?'+ ':f.d<0?'− ':'')+s.sym+(s.sub||'')+(werte&&f.wert!=null?' '+f.wert:''),w=Math.max(34,t.length*11+18)*g;
+    const vz=werte?'':f.d>0?'+ ':f.d<0?'− ':'',t=vz+s.sym+(s.sub||'')+(werte&&f.wert!=null?' '+f.wert:''),w=Math.max(34,t.length*11+18)*g;
     return `<g class="wk-lab ${k}" transform="translate(${Math.round(x)} ${Math.round(y)})"><rect x="${-w/2}" y="${-hh}" width="${w}" height="${hh*2}" rx="${hh}"/>
-      <text text-anchor="middle" y="${Math.round(6*g)}">${f.d>0?'+ ':f.d<0?'− ':''}${symSVG(s)}${werte&&f.wert!=null?` <tspan class="wk-wert" dy="${s.sub?-6:0}">${f.wert}</tspan>`:''}</text></g>`}).join('');
+      <text text-anchor="middle" y="${Math.round(6*g)}">${vz}${symSVG(s)}${werte&&f.wert!=null?` <tspan class="wk-wert" dy="${s.sub?-6:0}">${String(f.wert).replace('-','−')}</tspan>`:''}</text></g>`}).join('');
 }
 // Für Screenreader: die Pfeile als Liste
-const pfeilText=f=>{const s=S[f.id];return `${s.name}: von ${SEKTOREN[s.von].t} zu ${SEKTOREN[s.nach].t}${f.wert!=null?`, ${f.wert} Mrd. €`:''}${f.d>0?', wird größer':f.d<0?', wird kleiner':''}`};
+export const pfeilText=f=>{const s=S[f.id];return `${s.name}: von ${SEKTOREN[s.von].t} zu ${SEKTOREN[s.nach].t}${f.wert!=null?`, ${f.wert} Mrd. €`:''}${f.d>0?', wird größer':f.d<0?', wird kleiner':''}`};
 
 /* ---------- Kreislauf bauen ---------- */
 export const bauStand=n=>({ok:[],art:{},r:{},...(store(`${P}-bau-${n}`)||{})});

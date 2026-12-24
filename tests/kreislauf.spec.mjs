@@ -1,12 +1,13 @@
 // Lernwerkstatt Der Wirtschaftskreislauf: Navigation, alle Werkstätten, Euro-Reise, den Kreislauf in vier Stufen bauen
 // (Pfeile einzeichnen, Geld oder Güter, rechnen, Lücke beim Sparen) und Schockwellen allein und live im Lernraum
-// (Lehrkraft löst auf, die Welle läuft auf dem Handy, Lehrerpanel nur bei der Lehrkraft).
+// (Lehrkraft löst auf, die Welle läuft auf dem Handy, Lehrerpanel nur bei der Lehrkraft). Dazu die Geldstadt: Rechenmodell, Regler,
+// Runden, Missionen, Schema und 3D (oder Ersatz ohne WebGL).
 import { test, expect, device } from './helpers.mjs';
 
 const WK = '/kreislauf/';
 const TITEL = {
   euro: 'Ein Euro auf Reise', einfach: 'Stufe 1: Der einfache Kreislauf', banken: 'Stufe 2: Die Banken', staat: 'Stufe 3: Der Staat',
-  ausland: 'Stufe 4: Das Ausland', schockwellen: 'Schockwellen', sichern: 'Tafelbild und Hefteintrag', wissenscheck: 'Wissenscheck'
+  ausland: 'Stufe 4: Das Ausland', schockwellen: 'Schockwellen', geldstadt: 'Die Geldstadt', sichern: 'Tafelbild und Hefteintrag', wissenscheck: 'Wissenscheck'
 };
 // Richtige Pfeile: Karte, Start, Ziel (und in Stufe 1 die Art)
 const PFEILE = {
@@ -166,6 +167,121 @@ test('Schockwellen allein: erst abstimmen, dann läuft die Welle mit Wirkungsket
   await w.locator('[data-wk-s="5"]').click();
   await expect(w.locator('.wk-sek[data-sek="a"]')).toBeVisible();
   await expect(w.locator('[data-wk-kette] li')).toHaveCount(0);
+});
+
+test('Geldstadt, Rechenmodell: Startwerte wie Stufe 4, alle Sektoren ausgeglichen, Missionen lösbar und nicht schon am Anfang gelöst', async ({ page }) => {
+  await page.goto(WK);
+  const b = await page.evaluate(async () => {
+    const { stroeme, ziel, naechste, erfuellt, REGLER_START } = await import('/kreislauf/stadt-modell.js');
+    const { STUFEN, REGLER, MISSIONEN } = await import('/kreislauf/daten.js');
+    const start = stroeme(100, REGLER_START), soll = STUFEN[4].werte;
+    let sektor = 0, stau = 0, lauf = 0;
+    // Alle Ecken der Regler: Im Gleichgewicht gilt Zuflüsse = Abflüsse, davor staut sich bei Unternehmen und Banken gleich viel
+    for (let n = 0; n < 2 ** REGLER.length; n++) {
+      const r = Object.fromEntries(REGLER.map((g, i) => [g.id, n >> i & 1 ? g.max : g.min]));
+      const summen = w => ({ h: w.y + w.zh - w.ch - w.sh - w.tdir, u: w.ch + w.cst + w.in + w.zu + w.x - w.y - w.tind - w.m,
+        b: w.sh - w.in - w.kr - w.xm, s: w.tdir + w.tind + w.kr - w.zh - w.zu - w.cst, a: w.m + w.xm - w.x });
+      Object.values(summen(stroeme(ziel(r), r).werte)).forEach(v => { sektor = Math.max(sektor, Math.abs(v)); });
+      const v = stroeme(100, r), s = summen(v.werte);
+      stau = Math.max(stau, Math.abs(s.u + v.luecke), Math.abs(s.b - v.luecke), Math.abs(s.h), Math.abs(s.s), Math.abs(s.a));
+      let y = 100; for (let i = 0; i < 25; i++) y = naechste(y, r);
+      lauf = Math.max(lauf, Math.abs(y - ziel(r)));
+    }
+    const missionen = MISSIONEN.map(m => {
+      const pruefe = r => m.ziele.every(z => erfuellt(z, stroeme(ziel(r), r).werte)), basis = { ...REGLER_START, ...m.r };
+      let n = 0; for (let t = 15; t <= 35; t++) for (let g = 10; g <= 35; g++) for (let i = 0; i <= 6; i += .25) if (pruefe({ ...basis, t, g, i })) n++;
+      return { id: m.id, amAnfang: pruefe(basis), n };
+    });
+    return { start: Object.keys(soll).every(k => Math.abs(start.werte[k] - soll[k]) < 1e-9) && Math.abs(start.luecke) < 1e-9, sektor, stau, lauf, missionen };
+  });
+  expect(b.start).toBe(true);
+  expect(b.sektor).toBeLessThan(1e-9);
+  expect(b.stau).toBeLessThan(1e-9);
+  expect(b.lauf).toBeLessThan(0.01);
+  for (const m of b.missionen) { expect(m.amAnfang, m.id).toBe(false); expect(m.n, m.id).toBeGreaterThan(50); }
+});
+
+const regler = (page, id, wert) => page.locator(`#wst-${id}`).evaluate((el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, String(wert));
+
+test('Geldstadt: Sparquote erhöhen, Wirkungskette und Sparparadox, Viertel antippen, Schema mit Werten', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${WK}#geldstadt`);
+  const st = page.locator('[data-wst]');
+  await expect(st.locator('[data-wst-y]')).toHaveText('100');
+  await expect(st.locator('[data-wst-liste] li')).toHaveCount(13);
+  await st.locator('[data-wst-ansicht="schema"]').click();
+  await expect(st.locator('.wk-pf')).toHaveCount(13);
+  await regler(page, 's', 25);
+  await expect(st.locator('[data-wst-y]')).toHaveText('91');
+  await expect(st.locator('[data-wst-ticker] li').first()).toContainText('Genau so viel Geld staut sich bei den Banken');
+  await expect(st.locator('[data-wst-ende]')).toContainText('kontraktiv');
+  await expect(st.locator('[data-wst-ende]')).toContainText('wollten 23,4 Mrd. € sparen');
+  await expect(st.locator('[data-wst-ende]')).toContainText('am Ende nur 21,9 Mrd. €');
+  await expect(st.locator('.wk-pf[data-pf="sh"]')).toHaveClass(/plus/);
+  await expect(st.locator('.wk-pf[data-pf="y"]')).toHaveClass(/minus/);
+  // Viertel per Tastatur: Konto mit Zu- und Abflüssen
+  await st.locator('.wk-sek[data-sek="b"]').focus();
+  await page.keyboard.press('Enter');
+  await expect(st.locator('[data-wst-konto]')).toContainText('Ausgeglichen');
+  await expect(st.locator('[data-wst-konto] li')).toHaveCount(4);
+  await st.locator('[data-wst-neu]').click();
+  await expect(st.locator('[data-wst-y]')).toHaveText('100');
+  await expect(st.locator('#wst-s')).toHaveValue('16');
+});
+
+test('Geldstadt: Schritt für Schritt mit „Nächste Runde“, der Stau löst sich', async ({ page }) => {
+  await page.goto(`${WK}#geldstadt`);
+  const st = page.locator('[data-wst]'), weiter = st.locator('[data-wst-weiter]');
+  await expect(weiter).toBeDisabled();
+  await st.locator('[data-wst-auto]').click();
+  await regler(page, 'g', 30);
+  await expect(st.locator('[data-wst-ticker] li')).toHaveCount(1);
+  await expect(st.locator('[data-wst-ticker]')).toContainText('Die Regale werden leer');
+  await expect(st.locator('[data-wst-y]')).toHaveText('100');
+  await weiter.click();
+  await expect(st.locator('[data-wst-y]')).toHaveText('110');
+  for (let i = 0; i < 8 && await weiter.isEnabled(); i++) await weiter.click();
+  await expect(st.locator('[data-wst-y]')).toHaveText('113');
+  await expect(st.locator('[data-wst-ende]')).toContainText('expansiv');
+  await expect(st.locator('[data-wst-ende]')).toContainText('leiht sich aber nur 5,1 Mrd. € mehr');
+});
+
+test('Geldstadt, Mission Sparwelle: Regler gesperrt, erst gelöst nach dem Eingriff, bleibt gespeichert', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${WK}#geldstadt`);
+  const st = page.locator('[data-wst]'), auftrag = st.locator('[data-wst-mission]');
+  await st.locator('[data-wst-m="sparwelle"]').click();
+  await expect(st.locator('#wst-s')).toBeDisabled();
+  await expect(st.locator('#wst-x')).toBeDisabled();
+  await expect(st.locator('[data-wst-y]')).toHaveText('91');
+  await expect(auftrag).not.toContainText('Geschafft');
+  await regler(page, 'i', 0);
+  await expect(auftrag).not.toContainText('Geschafft');
+  await regler(page, 'g', 23);
+  await expect(auftrag).toContainText('Geschafft!');
+  await expect(st.locator('[data-wst-m="sparwelle"] .ms')).toHaveText('check_circle');
+  await page.reload();
+  await expect(page.locator('[data-wst-m="sparwelle"] .ms')).toHaveText('check_circle');
+  await expect(page.locator('[data-wst-m="schulden"] .ms')).toHaveText('balance');
+});
+
+test('Geldstadt in 3D: Stadt wird gezeichnet, ohne schnelle Grafik kommt das Schema mit denselben Zahlen', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${WK}#geldstadt`);
+  const st = page.locator('[data-wst]');
+  await expect(st.locator('.wst-canvas, [data-wst-schema]:not([hidden])').first()).toBeVisible({ timeout: 30_000 });
+  // „Stadt“ versucht es auch mit langsamer Grafik
+  await st.locator('[data-wst-ansicht="stadt"]').click();
+  await expect(st.locator('.wst-canvas, [data-wst-schema]:not([hidden])').first()).toBeVisible({ timeout: 30_000 });
+  if (await st.locator('.wst-canvas').isVisible()) {
+    await expect(st.locator('.wst-name')).toHaveCount(5);
+    await st.locator('.wst-name[data-wst-sek="s"]').click();
+    await expect(st.locator('.wst-name[data-wst-sek="s"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(st.locator('[data-wst-konto]')).toContainText('Direkte Steuern');
+    await st.locator('[data-wst-dreh="1"]').click();
+  }
+  await regler(page, 'x', 20);
+  await expect(st.locator('[data-wst-y]')).toHaveText('87');
 });
 
 test('Tafelbild: alle 13 Geldströme mit Werten', async ({ page }) => {
