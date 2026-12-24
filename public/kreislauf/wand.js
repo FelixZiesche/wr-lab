@@ -37,6 +37,16 @@ export const HINWEISE={
     'Echte Anlässe: Mindestlohn 14,60 € ab Januar 2027 (Mindestlohnkommission, Juni 2025), US-Zölle: Exporte von Autos und Autoteilen in die USA 2025 −17,8 % (Destatis). Die übrigen Meldungen sind Szenarien oder erfundene Schlagzeilen.',
     'Gute Gesprächsanlässe: Sparparadox (Ereignis 2: Jeder spart vernünftig, alle zusammen verlieren Einkommen), Staatsausgaben auf Kredit (Ereignis 4), Abhängigkeit vom Export (Ereignis 6).',
     'Vorschlag für 18 Minuten: Ereignis 1 (Wiederholung einfacher Kreislauf), 2, 4 und 6 live, die anderen als Übung allein.'],
+  geldstadt:['Vertiefung für <b>Klasse 11 und 12</b> (Kapitel 4.1.3, 5-Sektoren-Modell, expansive und kontraktive Effekte, Wirkungsketten). In Klasse 9 im Lernraum sperren oder als Ausblick zeigen. Direkter Link: wr-lab.web.app/kreislauf/#geldstadt',
+    'So rechnet die Stadt: Startwerte sind die Zahlen aus Stufe 4. Was die Unternehmen in einer Runde einnehmen, zahlen sie in der nächsten als Einkommen aus. Fest sind Steuersätze, Sparquote und Importquote (26 % von Y), Transfers (20) und Subventionen (5). Ein Prozentpunkt Leitzins verändert die Investitionen um 1,6 Mrd. € (angenommen). Nach etwa vier Runden ist jeder Sektor wieder ausgeglichen.',
+    '<b>Beamer:</b> „Vollbild“ antippen und „Läuft von selbst“ ausschalten. Dann springt die Stadt erst mit „Nächste Runde“ weiter, und die Klasse kann vor jedem Schritt vorhersagen, was passiert. Mit „Schema“ wechselst du zum Diagramm mit denselben Zahlen, ein Tipp auf ein Viertel zeigt Zu- und Abflüsse.',
+    '<b>Sparparadox</b> (Sparquote 16 auf 25 %): Geplant sind 23,4 Mrd. € Ersparnis, das Einkommen sinkt von 100 auf 91,4, am Ende werden nur 21,9 Mrd. € gespart. Die Kisten vor der Fabrik und das gestaute Geld vor der Bank sind in jeder Runde gleich viel wert: Das Geld ist nicht weg, es wird nur nicht ausgegeben.',
+    `<b>Beispiellösungen</b> (es gibt viele):<ul>
+      <li>Sparwelle: Leitzins 0 %, Staatsausgaben 23, Steuern 25 % (Y 100,7, KR<sub>St</sub> 9,3)</li>
+      <li>Exportschock: Leitzins 0 %, Staatsausgaben 25, Steuern 24 % (Y 100,1, KR<sub>St</sub> 10,8)</li>
+      <li>Ohne neue Schulden: Leitzins 0 %, Staatsausgaben 14, Steuern 25 % (Y 97,9) oder Leitzins 0,75 %, Staatsausgaben 20, Steuern 32 % (Y 98)</li></ul>`,
+    'Jede Lösung braucht einen niedrigeren Leitzins. Guter Gesprächsanlass: Die EZB hat ihn 2026 dreimal erhöht, zuletzt auf 2,75 %, weil die Preise stark steigen. Preise kennt das Modell nicht. Damit ist die Brücke zur Geldpolitik da.',
+    'Weitere Grenzen des Modells: keine Kapazitätsgrenze, keine Verdrängung privater Investitionen durch Staatskredite, keine Erwartungen, die Wirkung kommt sofort. Der verstärkte Effekt über mehrere Runden (Multiplikator) ist nur im erhöhten Anforderungsniveau Pflicht.'],
   sichern:['Hefteintrag als Lückentext mit den Fachbegriffen aller vier Stufen. Danach Modellkritik an der Wand: Was zeigt das Modell gut, was lässt es weg?',
     'Erwartbare Modellkritik: Preise, Inflation und Zeit fehlen; die Werte sind gedacht; Menschen handeln nicht so gleichmäßig; Schwarzarbeit, Hausarbeit und Ehrenamt fehlen; Umwelt und Ressourcen kommen nicht vor (BNE).'],
   wissenscheck:['Wissenscheck mit Aufgaben zu allen Stufen und zu den Schockwellen, auch als Klassen-Quiz im Lernraum. Gut als Hausaufgabe oder zum Abschluss der Stunde.']
@@ -63,6 +73,13 @@ export const WAND={
     anfaenge:['Gut ist, dass …','Problematisch kann sein, dass …'],
     tipp:'Denk an die Arbeitsplätze in Eisenach. Und was passiert, wenn die USA Zölle erheben?',
     erwartung:['Gut: Exporte bringen Geld ins Land und sichern Arbeitsplätze (zum Beispiel Autozulieferer in Thüringen).','Problematisch: Abhängigkeit vom Ausland, Zölle oder Krisen treffen die Wirtschaft hart; der Überschuss fließt ins Ausland ab, Handelspartner verschulden sich.']},
+  geldstadt:{id:'wk-stadt-wand',frage:'Mit welcher Maßnahme würdest du die Stadt aus der Sparwelle holen? Begründe mit der Wirkungskette und nenne einen Nachteil.',
+    anfaenge:['Ich würde … verändern, weil dann …','Dadurch steigt zuerst …, danach …','Ein Nachteil ist, dass …'],
+    tipp:'Probier die Maßnahme in der Mission „Die Sparwelle“ aus und lies im Ticker mit: Welcher Strom ändert sich zuerst, welcher danach?',
+    denkWeiter:'Wer entscheidet in Wirklichkeit über diese Maßnahme: die Bundesregierung, der Freistaat Thüringen oder die EZB?',
+    erwartung:['Eine expansive Maßnahme nennen (Staatsausgaben erhöhen, Steuern senken, Leitzins senken).',
+      'Wirkungskette: Zuerst steigt der direkt betroffene Strom (C<sub>St</sub>, C<sub>H</sub> oder I<sub>n</sub>), dann nehmen die Unternehmen mehr ein, zahlen mehr Einkommen, und der Konsum steigt weiter.',
+      'Nachteil: höhere Staatsverschuldung, bei niedrigen Zinsen steigende Preise (nicht im Modell) oder mehr Importe und damit ein kleinerer Außenbeitrag.']},
   schockwellen:{id:'wk-wellen-wand',frage:'Welche Schockwelle hat dich am meisten überrascht? Erkläre die Wirkungskette.',
     anfaenge:['Überrascht hat mich …','Zuerst …, dann …, am Ende …'],
     tipp:'Nimm die nummerierten Schritte der Welle und verbinde sie mit „dadurch“ oder „deshalb“.',
@@ -79,6 +96,7 @@ export const IMPULS={
   banken:'Lena spart 50 € im Monat. Wer arbeitet eigentlich mit ihrem Geld, während es auf dem Konto liegt?',
   staat:'Zählt eure Schule zum Kreislauf? Welche Pfeile laufen durch euer Schulgebäude?',
   ausland:'Schaut aufs Etikett eurer Kleidung und auf euer Handy: Welche Pfeile zum Ausland stecken darin?',
+  geldstadt:'Die EZB hat den Leitzins 2026 dreimal erhöht, zuletzt auf 2,75 %. In der Geldstadt bremst das die Wirtschaft. Warum macht sie es trotzdem, und was zeigt unser Modell dazu nicht?',
   schockwellen:'Welches Ereignis aus den Nachrichten der letzten Wochen würdet ihr als nächste Schockwelle einbauen?',
   sichern:'Ein Stadtplan zeigt auch nicht jeden Baum. Wann ist ein Modell trotzdem nützlich?'
 };

@@ -9,7 +9,8 @@ export const ZAHLEN={
   ueberschuss:200.5,     // Exportüberschuss 2025 in Mrd. €
   autoUSA:-17.8,         // Exporte von Autos und Autoteilen in die USA 2025 gegenüber 2024 in %
   mindestlohn27:14.60,   // Mindestlohn ab 1. Januar 2027 (Mindestlohnkommission, Juni 2025)
-  kindergeld:259         // Kindergeld pro Kind und Monat 2026
+  kindergeld:259,        // Kindergeld pro Kind und Monat 2026
+  leitzins:2.75          // Einlagenzins der EZB seit 23. Dezember 2026 in % (EZB-Rat, 17. Dezember 2026)
 };
 
 export const FOTO={
@@ -165,4 +166,37 @@ export const SCHOCKS=[
     optionen:['Er steigt','Er sinkt','Er bleibt gleich'],r:1,
     e:'Mehr Importe heißt: Mehr Geld fließt ins Ausland. Der Außenbeitrag (Exporte minus Importe) wird kleiner. Läden in Thüringen verkaufen weniger und brauchen weniger Personal.',
     kette:[{t:'Mehr Geld fließt für Importe ins Ausland.',d:{m:1}},{t:'Der Außenbeitrag schrumpft.',d:{xm:-1}},{t:'Läden in Erfurt und Jena verkaufen weniger und sparen Personal.',d:{y:-1}}]}
+];
+
+/* ---------- Die Geldstadt ----------
+   Regler: id wie in stadt-modell.js, sek: Viertel, dem der Regler gehört; start steht in REGLER_START (stadt-modell.js).
+   auf/ab: erster Satz der Wirkungskette, wenn der Regler nach oben oder unten geht, d: Ströme, die sich dadurch zuerst ändern
+   (Vorzeichen für „nach oben“). */
+export const REGLER=[
+  {id:'s',sek:'h',name:'Sparquote',min:6,max:30,step:1,einheit:'%',hilfe:'So viel legen die Haushalte von 100 € verfügbarem Einkommen zur Seite.',
+    auf:'Die Haushalte sparen mehr und kaufen weniger ein.',ab:'Die Haushalte sparen weniger und kaufen mehr ein.',d:{sh:1,ch:-1}},
+  {id:'t',sek:'s',name:'Einkommensteuer',min:15,max:35,step:1,einheit:'%',hilfe:'So viel gehen von 100 € Einkommen als direkte Steuern an den Staat.',
+    auf:'Der Staat verlangt höhere Steuern. Den Haushalten bleibt weniger zum Einkaufen.',ab:'Der Staat senkt die Steuern. Den Haushalten bleibt mehr zum Einkaufen.',d:{tdir:1,ch:-1}},
+  {id:'g',sek:'s',name:'Staatsausgaben',min:10,max:35,step:1,einheit:'Mrd. €',hilfe:'Tablets für Schulen, Straßen, Polizeiautos: Konsum des Staates (C<sub>St</sub>).',
+    auf:'Der Staat bestellt mehr bei den Unternehmen und leiht sich das Geld dafür.',ab:'Der Staat bestellt weniger bei den Unternehmen und braucht weniger Kredit.',d:{cst:1,kr:1}},
+  {id:'i',sek:'b',name:'Leitzins',min:0,max:6,step:.25,einheit:'%',hilfe:'Je höher der Zins, desto teurer sind Kredite für Investitionen (I<sub>n</sub>). Den Leitzins legt die EZB fest.',
+    auf:'Kredite werden teurer. Die Unternehmen investieren weniger.',ab:'Kredite werden billiger. Die Unternehmen investieren mehr.',d:{in:-1}},
+  {id:'x',sek:'a',name:'Exporte',min:15,max:45,step:1,einheit:'Mrd. €',hilfe:'So viel kauft das Ausland bei uns ein (X).',
+    auf:'Das Ausland kauft mehr bei uns.',ab:'Das Ausland kauft weniger bei uns.',d:{x:1,xm:1}}
+];
+/* Missionen: r = Regler, die das Ereignis verstellt; fest = gesperrte Regler (daran kann die Politik nicht drehen);
+   ziele: Strom mit Mindest- oder Höchstwert, geprüft wird, sobald die Stadt wieder ausgeglichen ist */
+export const MISSIONEN=[
+  {id:'sparwelle',icon:'savings',titel:'Die Sparwelle',quelle:'Szenario',
+    text:'Alle haben Angst um ihren Job. Die Sparquote springt von 16 auf 25 %. Hol die Stadt aus dem Tief.',
+    r:{s:25},fest:['s','x'],ziele:[{strom:'y',min:100},{strom:'kr',max:10}],
+    fertig:'Du hast den fehlenden Konsum ersetzt: durch Aufträge vom Staat oder durch Investitionen der Unternehmen. Das heißt nachfrageorientierte Wirtschaftspolitik.'},
+  {id:'exportschock',icon:'local_shipping',titel:'Der Exportschock',quelle:'Szenario',
+    text:'Wegen neuer Zölle kauft das Ausland ein Drittel weniger. Die Exporte fallen von 30 auf 20 Mrd. €.',
+    r:{x:20},fest:['s','x'],ziele:[{strom:'y',min:100},{strom:'kr',max:12}],
+    fertig:'Die Nachfrage aus dem Ausland fehlt weiter, aber die Stadt trägt sich jetzt stärker selbst. Schau auf den Außenbeitrag: Er ist negativ geworden, weil weiter so viel importiert wird.'},
+  {id:'schulden',icon:'balance',titel:'Ohne neue Schulden',quelle:'Szenario',
+    text:'Die Stadt will ohne neue Kredite auskommen. Das Einkommen soll dabei höchstens auf 97 fallen.',
+    r:{},fest:['s','x'],ziele:[{strom:'kr',max:0},{strom:'y',min:97}],
+    fertig:'Nur zu sparen reicht nicht: Kürzt der Staat, sinkt auch das Einkommen, und damit sinken seine Steuereinnahmen. Du hast die Bremse mit einem Impuls an anderer Stelle ausgeglichen.'}
 ];

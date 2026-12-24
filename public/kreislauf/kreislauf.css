@@ -7,7 +7,8 @@
   --md-wk-minus:#b3261e;--md-wk-minus-container:#ffdad6;--md-on-wk-minus-container:#410002;
   --md-wk-b:#4a5c92;--md-wk-b-container:#dbe1ff;--md-on-wk-b-container:#001849;
   --md-wk-s:#7a4f84;--md-wk-a:#8f4c2b;
-  --wk-geld:var(--md-wk-geld);--wk-gut:var(--md-wk-gut)}
+  --wk-geld:var(--md-wk-geld);--wk-gut:var(--md-wk-gut);
+  --wst-muenze:#f2a900}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--md-wk-geld:#f7bd48;--md-on-wk-geld:#412d00;--md-wk-geld-container:#5e4200;--md-on-wk-geld-container:#ffdea6;--md-wk-gut:#82d5c7;--md-on-wk-gut:#003731;--md-wk-gut-container:#005048;--md-on-wk-gut-container:#9ef2e3;--md-wk-plus:#95d78f;--md-wk-plus-container:#14521c;--md-on-wk-plus-container:#b0f3ab;--md-wk-minus:#ffb4ab;--md-wk-minus-container:#93000a;--md-on-wk-minus-container:#ffdad6;--md-wk-b:#b4c5ff;--md-wk-b-container:#324478;--md-on-wk-b-container:#dbe1ff;--md-wk-s:#e9b4f3;--md-wk-a:#ffb691}}
 :root[data-theme="dark"]{--md-wk-geld:#f7bd48;--md-on-wk-geld:#412d00;--md-wk-geld-container:#5e4200;--md-on-wk-geld-container:#ffdea6;--md-wk-gut:#82d5c7;--md-on-wk-gut:#003731;--md-wk-gut-container:#005048;--md-on-wk-gut-container:#9ef2e3;--md-wk-plus:#95d78f;--md-wk-plus-container:#14521c;--md-on-wk-plus-container:#b0f3ab;--md-wk-minus:#ffb4ab;--md-wk-minus-container:#93000a;--md-on-wk-minus-container:#ffdad6;--md-wk-b:#b4c5ff;--md-wk-b-container:#324478;--md-on-wk-b-container:#dbe1ff;--md-wk-s:#e9b4f3;--md-wk-a:#ffb691}
 
@@ -150,7 +151,91 @@ input.wk-eingabe{width:6em;font:inherit;font-size:1.1rem;padding:8px 12px;border
 .wk-tipp.daneben{border:2px dashed var(--md-wk-minus)}
 .wk-treffer{display:flex;align-items:baseline;gap:8px;margin:0}
 
+/* Die Geldstadt (stadt.js, stadt3d.js): Bühne mit 3D-Stadt oder Schema, Anzeige, Regler, Konto. --wst-muenze ist das Gold der Münzen. */
+.wst-kopf{justify-content:space-between}
+.wst-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+@media (min-width:900px){.wst-grid{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr}
+  .wst-mission{grid-column:1/-1;grid-row:1}.wst-buehne,.wst-ticker,.wst-konto{grid-column:1}.wst-rechts{grid-column:2;grid-row:2/span 3}
+  .wst-buehne{grid-row:2}.wst-ticker{grid-row:3}.wst-konto{grid-row:4}}
+@media (max-width:899px){.wst-buehne{order:-1}}
+/* Handy und Tablet: Die Stadt bleibt beim Drehen an den Reglern im Blick */
+@media (max-width:899px) and (min-height:700px){.wst-buehne:not(.schema){position:sticky!important;top:64px;z-index:4}}
+.wst-buehne{position:relative;aspect-ratio:16/11;border-radius:var(--r-xl);overflow:hidden;background:var(--md-surface-container-low);isolation:isolate}
+.wst-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.wst-canvas:active{cursor:grabbing}
+.wst-buehne.schema{aspect-ratio:auto;overflow:visible;display:flex;flex-direction:column}
+.wst-buehne.schema :is(.wst-canvas,.wst-schilder){display:none}
+.wst-buehne.schema .wst-hud{position:static;order:-1;align-self:flex-start;margin-bottom:8px}
+.wst-schilder{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.wst-schilder>*{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}
+.wst-name{pointer-events:auto;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 12px 0 8px;border:1px solid var(--md-outline-variant);border-radius:var(--r-full);background:var(--md-surface-container-lowest);color:var(--md-on-surface);font-weight:600;font-size:.875rem;line-height:1.25rem;cursor:pointer;z-index:2}
+.wst-name .ms{color:var(--md-primary)}
+.wst-name[aria-pressed="true"]{background:var(--md-primary);color:var(--md-on-primary);border-color:var(--md-primary)}
+.wst-name[aria-pressed="true"] .ms{color:inherit}
+.wst-strom{padding:1px 8px;border-radius:var(--r-full);background:var(--md-surface-container-lowest);color:var(--md-on-surface);border:1.5px solid var(--md-wk-geld);font-size:.8125rem;line-height:1.125rem;font-variant-numeric:tabular-nums}
+.wst-strom b{font-weight:600}
+.wst-strom sub{font-size:.7em;line-height:0}
+.wst-strom.plus{background:var(--md-wk-plus-container);color:var(--md-on-wk-plus-container);border-color:var(--md-wk-plus)}
+.wst-strom.minus{background:var(--md-wk-minus-container);color:var(--md-on-wk-minus-container);border-color:var(--md-wk-minus)}
+.wst-strom.aus{display:none}
+.wst-stau{padding:3px 10px;border-radius:var(--r-s);background:var(--md-inverse-surface);color:var(--md-inverse-on-surface);font-size:.8125rem;line-height:1.125rem;font-weight:600;z-index:3}
+.wst-hud{position:absolute;left:12px;top:12px;z-index:3;display:flex;flex-direction:column;background:var(--md-surface-container-lowest);color:var(--md-on-surface);border-radius:var(--r-l);padding:8px 12px;pointer-events:none}
+.wst-hud-t{font-size:.75rem;line-height:1rem;font-weight:500;color:var(--md-on-surface-variant)}
+.wst-y{display:flex;align-items:baseline;gap:8px}
+.wst-y b{font-size:1.75rem;line-height:2rem;font-weight:600}
+.wst-y .plus{color:var(--md-wk-plus);font-weight:600}.wst-y .minus{color:var(--md-wk-minus);font-weight:600}
+.wst-hud svg{width:120px;height:34px;display:block}
+.wst-hud line{stroke:var(--md-outline-variant);stroke-width:1.5;stroke-dasharray:3 3}
+.wst-hud polyline{fill:none;stroke:var(--md-primary);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.wst-hud circle{fill:var(--md-primary)}
+.wst-knoepfe{position:absolute;right:12px;top:12px;z-index:3;display:flex;flex-direction:column;gap:4px}
+.wst-kamera{display:flex;flex-direction:column;gap:4px}
+.wst-knoepfe .icon-btn{background:var(--md-surface-container-lowest)}
+.wst-laden{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;display:flex;align-items:center;gap:8px;margin:0;width:fit-content;background:var(--md-surface-container-lowest);border-radius:var(--r-m);padding:8px 12px}
+.wst-buehne.schema .wst-laden{position:static;margin-top:8px}
+.wst .wk-sek{cursor:pointer}
+@media (max-width:599px){
+  .wst-buehne{aspect-ratio:1/.9;margin:0 -8px}
+  .wst-hud{left:8px;top:8px;padding:6px 10px}.wst-hud svg{display:none}.wst-y b{font-size:1.375rem;line-height:1.625rem}
+  .wst-name{font-size:.75rem;padding:0 8px;min-height:28px}.wst-name .ms{display:none}
+  .wst-strom{font-size:.6875rem;line-height:1rem;padding:0 6px}
+  .wst-strom.ruhe{display:none}
+  .wst-stau{font-size:.75rem;padding:2px 8px}
+  [data-wst-voll]{display:none}
+  .wst-knoepfe{right:6px;top:8px}.wst-kamera{flex-direction:row;gap:2px}.wst-knoepfe .icon-btn{width:40px;height:40px}
+}
+
+/* Regler und Konto */
+.wst-regler{display:flex;flex-direction:column;gap:12px}
+.wst-regler label .ms{color:var(--md-primary);vertical-align:-4px}
+.wst-regler p{margin:0}
+.wst-regler input{width:100%;accent-color:var(--md-primary)}
+.wst-regler .neu output{color:var(--md-primary)}
+.wst-fest{margin-left:6px}
+.wst-auftrag{background:var(--md-secondary-container);color:var(--md-on-secondary-container);border-radius:var(--r-l);padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.wst-auftrag p{margin:0}
+.wst-auftrag ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px}
+.wst-auftrag li{display:flex;align-items:center;gap:6px}
+.wst-auftrag.ok{background:var(--md-ok-container);color:var(--md-on-ok-container)}
+.wst-konto{background:var(--md-surface-container);border-radius:var(--r-l);padding:12px 16px}
+.wst-konto p{margin:0}
+.wst-konto-kopf{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:4px 16px;margin-bottom:8px}
+.wst-satz.offen{font-weight:600;color:var(--md-error)}
+.wst-konto-spalten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.wst-konto ul{list-style:none;margin:6px 0 0;padding:0;font-size:.875rem;line-height:1.25rem}
+.wst-konto li{display:flex;gap:6px;padding:2px 0}
+.wst-konto li span{margin-left:auto;font-weight:600}
+.wst-balken{display:flex;gap:2px;height:12px;margin-top:4px}
+.wst-balken span{background:var(--wst-muenze);border-radius:3px;transition:width .5s ease}
+@media (max-width:599px){.wst-konto-kopf{grid-template-columns:minmax(0,1fr) auto}.wst-satz{grid-column:1/-1;grid-row:2}.wst-konto-spalten{grid-template-columns:minmax(0,1fr)}}
+
+/* Vollbild am Beamer: Stadt groß, Regler daneben */
+.wst:fullscreen{overflow:auto;border-radius:0;background:var(--md-surface);padding:16px 24px}
+.wst:fullscreen .wst-buehne:not(.schema){aspect-ratio:auto;height:min(76vh,66vw)}
+.wst:fullscreen .wst-grid{grid-template-columns:minmax(0,2.6fr) minmax(280px,1fr)}
+
 @media (prefers-reduced-motion: reduce){
+  .wst-balken span{transition:none}
   .wk-sek.neu rect,.wk-pf.neu path,.wk-pf.puls path,.wk-kette li{animation:none}
   .wk-pf.neu path{stroke-dasharray:none;stroke-dashoffset:0}
   .wk-muenze,.wk-pf path,.wk-balken span{transition:none}
